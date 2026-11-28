@@ -25,10 +25,12 @@ public class UpperUi{
     private static MapView lastView;
     private static float lastWidth = -1f;
     private static float lastHeight = -1f;
+    private static int updateCounter;
     public static void init(){
         Events.run(Trigger.update, UpperUi::update);
     }
     private static void update(){
+        if(++updateCounter % 4 != 0) return;
         if(Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){
             MapView view = Vars.ui.editor.getView();
             if(view != null && view.parent != null && view.getWidth() > 0f && view.getHeight() > 0f){
@@ -90,17 +92,18 @@ public class UpperUi{
         lastWidth = width;
         lastHeight = view.getHeight();
         topBar = new Table(Tex.pane);
-        topBar.margin(4f);
+        topBar.margin(6f);
+        topBar.background(Tex.pane);
         topBar.left();
         topBar.touchable = Touchable.childrenOnly;
         Table content = new Table();
         content.left();
-        content.defaults().padRight(5f);
+        content.defaults().padRight(7f).padLeft(2f);
         content.table(Tex.button, group -> {
-            group.margin(4f);
+            group.margin(6f);
             group.add("@upper.group.clipboard").color(Pal.accent).fontScale(0.62f).left().row();
             group.table(buttons -> {
-                buttons.defaults().size(38f).pad(1f);
+                buttons.defaults().size(42f).pad(2f);
                 ImageButton copy = (ImageButton)buttons.button(Icon.copy, Styles.squareTogglei, () -> LandCopyPast.toggleMode(LandCopyPast.Mode.copy)).tooltip(Core.bundle.get("upper.copy", "Copy terrain")).get();
                 copy.update(() -> copy.setChecked(LandCopyPast.mode == LandCopyPast.Mode.copy));
                 ImageButton cut = (ImageButton)buttons.button(Icon.trash, Styles.squareTogglei, () -> LandCopyPast.toggleMode(LandCopyPast.Mode.cut)).tooltip(Core.bundle.get("upper.cut", "Cut terrain")).get();
@@ -116,10 +119,10 @@ public class UpperUi{
             });
         });
         content.table(Tex.button, group -> {
-            group.margin(4f);
+            group.margin(6f);
             group.add("@upper.group.brush").color(Pal.accent).fontScale(0.62f).left().row();
             group.table(buttons -> {
-                buttons.defaults().size(38f, 38f).pad(1f);
+                buttons.defaults().size(42f, 42f).pad(2f);
                 for(CustomShapeManager.BrushShape shape : CustomShapeManager.BrushShape.values()){
                     TextButton button = (TextButton)buttons.button(shape.symbol, Styles.flatTogglet, () -> CustomShapeManager.currentShape = shape).tooltip(shape.title).get();
                     button.update(() -> button.setChecked(CustomShapeManager.currentShape == shape));
@@ -127,7 +130,7 @@ public class UpperUi{
             });
         });
         content.table(Tex.button, group -> {
-            group.margin(4f);
+            group.margin(6f);
             group.add("@upper.group.precision").color(Pal.accent).fontScale(0.62f).left().row();
             group.button("45°", Styles.flatTogglet, () -> {
                 CustomShapeManager.line45Mode = !CustomShapeManager.line45Mode;
@@ -135,14 +138,14 @@ public class UpperUi{
                     LandCopyPast.setMode(LandCopyPast.Mode.none);
                     view.setTool(EditorTool.line);
                 }
-            }).size(48f, 38f).tooltip(Core.bundle.get("upper.line45", "Strict 45 degree line")).update(button -> button.setChecked(CustomShapeManager.line45Mode));
+            }).size(54f, 42f).tooltip(Core.bundle.get("upper.line45", "Strict 45 degree line")).update(button -> button.setChecked(CustomShapeManager.line45Mode));
         });
         ScrollPane scroll = new ScrollPane(content, Styles.smallPane);
         scroll.setScrollingDisabled(false, true);
         scroll.setFadeScrollBars(false);
-        topBar.add(scroll).width(Math.max(1f, width - 8f)).height(58f);
+        topBar.add(scroll).width(Math.max(1f, width - 8f)).height(64f);
         topBar.pack();
         topBar.setSize(width, topBar.getPrefHeight());
         view.parent.addChild(topBar);
     }
-}
+                                 }
