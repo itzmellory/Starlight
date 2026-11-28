@@ -20,8 +20,10 @@ import mindustry.ui.Styles;
 import mindustry.ui.dialogs.BaseDialog;
 public class GeneratorUI {
    private static final ObjectSet<BaseDialog> hookedDialogs = new ObjectSet();
+   private static int scanCounter;
    public static void init() {
       Events.run(Trigger.update, () -> {
+         if(++scanCounter % 8 != 0) return;
          if (Core.scene != null) {
             for(Element el : Core.scene.root.getChildren()) {
                if (el instanceof BaseDialog) {
