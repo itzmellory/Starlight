@@ -22,9 +22,11 @@ import mindustry.ui.Styles;
 public class LeftSideUi {
    private static final ObjectSet<Table> hookedBrushTables = new ObjectSet();
    private static final ObjectSet<Table> hookedMidTables = new ObjectSet();
+   private static int scanCounter;
    public static void init() {
       StencilManager.init();
       Events.run(Trigger.update, () -> {
+         if(++scanCounter % 8 != 0) return;
          if (Vars.ui != null && Vars.ui.editor != null) {
             if (!Vars.ui.editor.isShown()) {
                hookedBrushTables.clear();
@@ -88,7 +90,7 @@ public class LeftSideUi {
                   Vars.editor.brushSize = MapEditor.brushSizes[index];
                   field.setText(Strings.fixed(Vars.editor.brushSize, 1));
                });
-               inputBox.add(field).width(80.0F).height(32.0F);
+               inputBox.add(field).width(88.0F).height(36.0F);
                parent.add(inputBox).growX().row();
             } else {
                parent.add(element).growX().row();
@@ -101,7 +103,9 @@ public class LeftSideUi {
       try {
          mid.row();
          Table utils = new Table();
-         utils.defaults().growX().height(40.0F);
+         utils.background(mindustry.gen.Tex.pane);
+         utils.margin(5f);
+         utils.defaults().growX().height(44.0F).pad(2f);
          utils.button(Core.bundle.get("editor.stencil.btn", "Stencil"), Icon.pasteSmall, Styles.flatt, StencilManager::showDialog).row();
          utils.button(Core.bundle.get("editor.mapart.btn", "Pixel Art"), Icon.imageSmall, Styles.flatt, () -> {
             new MapArtDialog();
