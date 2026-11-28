@@ -1,5 +1,6 @@
 package starlight.generation;
 import starlight.ui.ModFilterOptions;
+import arc.Core;
 import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.gen.Iconc;
@@ -24,6 +25,10 @@ public class AdvancedWaterFilter extends GenerateFilter {
     public Block deepFloor = Blocks.deepwater;
     public boolean naturalCleanup = true;
     private transient volatile CacheEntry cache;
+    @Override
+    public String name() {
+        return Core.bundle.get("filter.advancedwater.name", "Естественная вода");
+    }
     @Override
     public FilterOption[] options() {
         ensureDefaultFloors();
@@ -197,4 +202,4 @@ public class AdvancedWaterFilter extends GenerateFilter {
             return result;
         }
     }
-}
+                }
