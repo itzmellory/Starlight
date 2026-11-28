@@ -5,7 +5,6 @@ import arc.scene.ui.ScrollPane;
 import arc.scene.ui.layout.Table;
 import arc.struct.Seq;
 import arc.util.Log;
-import arc.util.Scl;
 import arc.util.Tmp;
 import java.util.Objects;
 import mfe.MapFilterExt;
@@ -65,7 +64,7 @@ public class GuideSeqImage extends GridImage {
          MapView view = Vars.ui.editor.getView();
          RefUtils.setValue(view, "image", GuideSeqImage.guidesImage);
          view.parent.addChild(this);
-         this.setPositionInScreen(0.0F, Scl.scl(112.0F));
+         this.setPositionInScreen(0.0F, 0.0F);
          this.shown = true;
          this.rebuildList();
       }
@@ -183,4 +182,4 @@ public class GuideSeqImage extends GridImage {
          }).growY();
       }
    }
-}
+                  }
