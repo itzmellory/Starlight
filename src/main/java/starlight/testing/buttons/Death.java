@@ -125,6 +125,6 @@ public class Death{
         table.table(Tex.pane, t -> {
             clone(t).size(TUVars.iconWidth, 40);
             seppuku(t).size(TUVars.iconWidth, 40);
-        }).padBottom(TUVars.TCOffset).padLeft(120);
+        }).padBottom(TUVars.TCOffset + TUVars.buttonHeight).padLeft(120);;
     }
 }
