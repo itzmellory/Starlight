@@ -58,7 +58,7 @@ public class TeamChanger{
     public static void add(Table table){
         table.table(Tex.pane, t -> {
             addMini(t).width(100);
-        }).padBottom(TUVars.TCOffset + TUVars.buttonHeight - 40f);;
+        }).padBottom(TUVars.TCOffset + TUVars.buttonHeight - 55f);;
     }
     static String teamName(){
         String t = teamDialog.teamName(curTeam());
