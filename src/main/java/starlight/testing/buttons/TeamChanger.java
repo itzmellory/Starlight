@@ -25,7 +25,7 @@ public class TeamChanger{
     public static Cell<Button> addMini(Table t){
         Cell<Button> i = t.button(b -> {
             TUElements.boxTooltip(b, "@tu-tooltip.button-team");
-            b.setDisabled(() -> StarlightTesting.disableCampaign() || player.unit().type == UnitTypes.block);
+            b.setDisabled(() -> StarlightTesting.disableCampaign() || player == null || player.unit() == null || player.unit().type == UnitTypes.block);
             b.label(() -> String.valueOf(curTeam().id));
         }, TUStyles.redButtonStyle, () -> {
             if(tTimer > TUVars.longPress) return;
@@ -58,7 +58,7 @@ public class TeamChanger{
     public static void add(Table table){
         table.table(Tex.pane, t -> {
             addMini(t).width(100);
-        }).padBottom(TUVars.TCOffset + TUVars.buttonHeight - 55f);;
+        }).padBottom(TUVars.TCOffset + TUVars.buttonHeight - 55f);
     }
     static String teamName(){
         String t = teamDialog.teamName(curTeam());
